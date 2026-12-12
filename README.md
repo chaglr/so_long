@@ -1,55 +1,36 @@
-# So_Long
+# so_long
 
-![Game Screenshot](screenshot.png)
+![so_long screenshot](screenshot.png)
 
-So_Long is a 2D maze game. In the game, the player navigates through a maze, collects coins while avoiding obstacles. The goal is to collect all the coins and reach the exit.
+A small top-down game in C, written for the 42 curriculum with MiniLibX. You walk through a maze, pick up every coin, and the exit opens once the last one is gone.
 
-## Features
+Most of the work is in reading the map safely. A `.ber` file is rejected if it isn't rectangular, isn't closed by walls, has the wrong number of players or exits, has no coins, or uses unknown characters. After that, a flood fill from the player checks that every coin and the exit can really be reached.
 
-- Maze navigation.
-- Coin collection and scoring.
-- Exiting the maze to complete the game.
-- Simple and user-friendly interface.
+The bonus version adds enemies (`N` on the map) that end the game on contact, and shows the move count inside the window.
 
+## Build and run
 
-## Requirements
+The MiniLibX in this repo is the macOS version.
 
-- C compiler
-- MinilibX library
+```sh
+make
+./so_long maps/mandatory/valid.ber
 
-## How to Play
+make bonus
+./so_long_bonus maps/bonus/<map>.ber
+```
 
-1. Compile the game by running the following command:
+Move with WASD or the arrow keys, quit with Esc.
 
-   ```bash
-   make
-   make bonus
+`maps/` also holds broken maps (`no_exit.ber`, `invalid_path.ber`, ...). `test.sh` and `test_bonus.sh` run the game on all of them, so you can see that each one is refused with a proper error.
 
-2. After the compilation is complete, start the game by using the following command:
-    ```bash
-	./so_long maps/map.ber
+## Map characters
 
-Replace maps/map.ber with the file path of the maze map you want to play.
-
-3. While playing the game, you can move the player using the arrow keys on your keyboard. Your objective is to collect all the coins and reach the exit.
-
-4. After completing the game, you will see your score and a success message on the screen.
-
-5. test.sh and test_bonus.sh can test your so_long game with diffrent maps
-   command:
-    ```bash
-	./test.sh
-	./test_bonus.sh
-
-## Resources
-
-- [MinilibX Documentation](https://harm-smits.github.io/42docs/libs/minilibx)
-- [MinilibX Documentation](https://gontjarow.github.io/MiniLibX/)
-
-## Contributing
-
-For any bug reports or improvement suggestions, please open an Issue or submit a Pull Request.
-
-## License
-
-This project is licensed under the MIT License.
+| Char | Meaning |
+| --- | --- |
+| `1` | wall |
+| `0` | floor |
+| `P` | player start |
+| `C` | coin |
+| `E` | exit |
+| `N` | enemy (bonus only) |
